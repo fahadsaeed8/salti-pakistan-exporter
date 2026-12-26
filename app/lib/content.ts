@@ -37,7 +37,7 @@ export const faqs = [
   },
   {
     q: 'How can I send an inquiry?',
-    a: 'Add products to the inquiry list, use the quote form, email TervionGlobalExports@gmail.com, or message the export desk on WhatsApp. Include destination port and packing preference if you already know them.',
+    a: 'Add products to the inquiry list, use the quote form, email tervionglobalexports@gmail.com, or message the export desk on WhatsApp. Include destination port and packing preference if you already know them.',
   },
 ]
 
@@ -152,7 +152,7 @@ export const posts = [
     body: [
       'Start with the product name and grade. For edible salt, add grain size. For lamps, add weight range or shape.',
       'Then add packing, quantity, and destination port. If you need private label, attach artwork or a label sketch.',
-      'You can send the inquiry from the quote form, the inquiry list, WhatsApp, or email at TervionGlobalExports@gmail.com.',
+      'You can send the inquiry from the quote form, the inquiry list, WhatsApp, or email at tervionglobalexports@gmail.com.',
     ],
   },
 ]

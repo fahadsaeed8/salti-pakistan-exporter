@@ -52,7 +52,7 @@ export default function HowWeExportPage() {
           ))}
         </ul>
       </div>
-      <Link href="/contact" className="btn-primary mt-10">
+      <Link href="/quotation" className="btn-primary mt-10">
         Start an export inquiry
       </Link>
     </div>

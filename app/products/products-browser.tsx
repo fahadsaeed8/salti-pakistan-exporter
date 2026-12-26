@@ -26,9 +26,8 @@ export default function ProductsBrowser() {
       <p className="eyebrow">Products</p>
       <h1 className="mt-2 font-display text-5xl">Salty Pakistan product range</h1>
       <p className="mt-4 max-w-2xl text-sm leading-7 text-salt-ink/70">
-        Browse edible pink and black salt, rock lumps, lamps, candle holders, tiles, cooking slabs,
-        bath items, lick salt, bulk lots, and private-label packs. Add items to the inquiry list,
-        then send one quotation request.
+        Browse edible pink and black salt, rock lumps, lamps, candle holders, tiles, cooking tiles,
+        bath items, and lick salt. Add items to the inquiry list, then send one quotation request.
       </p>
       <input
         value={query}
@@ -36,7 +35,7 @@ export default function ProductsBrowser() {
         placeholder="Search products"
         className="mt-6 w-full max-w-md rounded-full border border-salt-blush bg-white px-4 py-3 text-sm outline-none focus:border-salt-rose"
       />
-      <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
         {filtered.map((product) => (
           <ProductCard key={product.slug} product={product} />
         ))}

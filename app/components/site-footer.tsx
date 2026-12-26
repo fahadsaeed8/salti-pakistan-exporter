@@ -3,7 +3,7 @@ import { brand } from '@/app/lib/brand'
 
 const quickLinks = [
   { href: '/products', label: 'Products' },
-  { href: '/inquiry', label: 'Start Your Inquiry' },
+  { href: '/quotation', label: 'Start Your Inquiry' },
   { href: '/private-label', label: 'Private Label' },
   { href: '/how-we-export', label: 'How We Export' },
   { href: '/faq', label: 'FAQ' },
@@ -57,7 +57,7 @@ export default function SiteFooter() {
             <p>and full-container supply.</p>
             <p>Markets: Middle East, Far East, UK, Europe,</p>
             <p>Canada.</p>
-            <Link href="/contact" className="mt-2 inline-block font-semibold text-salt-ink hover:text-salt-rose">
+            <Link href="/quotation" className="mt-2 inline-block font-semibold text-salt-ink hover:text-salt-rose">
               Request a quotation →
             </Link>
           </div>

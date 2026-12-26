@@ -2,7 +2,7 @@ export const brand = {
   name: 'Salty Pakistan',
   short: 'Salty',
   tagline: 'Pink salt from Pakistan',
-  email: 'TervionGlobalExports@gmail.com',
+  email: 'tervionglobalexports@gmail.com',
   whatsappDisplay: '+92 313 4426717',
   whatsappHref: 'https://wa.me/923134426717',
   phoneTel: '+923134426717',

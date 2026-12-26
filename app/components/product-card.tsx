@@ -6,7 +6,7 @@ import { Product } from '@/app/lib/products'
 import { useInquiry } from '@/app/components/inquiry-provider'
 
 export default function ProductCard({ product }: { product: Product }) {
-  const { addItem, items } = useInquiry()
+  const { items } = useInquiry()
   const added = items.some((item) => item.slug === product.slug)
 
   return (
@@ -17,14 +17,7 @@ export default function ProductCard({ product }: { product: Product }) {
             src={product.image}
             alt={product.name}
             fill
-            className={
-              product.slug === 'tealight-holder' ||
-              product.slug === 'salt-bricks' ||
-              product.slug === 'salt-tiles' ||
-              product.slug === 'massage-stone'
-                ? 'object-contain'
-                : 'object-cover'
-            }
+            className="object-contain"
             sizes="(max-width: 768px) 100vw, 33vw"
           />
         </div>
@@ -38,13 +31,9 @@ export default function ProductCard({ product }: { product: Product }) {
         <Link href={`/products/${product.slug}`} className="btn-outline px-4 py-1.5 text-sm">
           Details
         </Link>
-        <button
-          type="button"
-          className="btn-primary px-4 py-1.5 text-sm"
-          onClick={() => addItem({ slug: product.slug, name: product.name })}
-        >
+        <Link href={`/products/${product.slug}`} className="btn-primary px-4 py-1.5 text-sm">
           {added ? 'Added' : 'Add to inquiry'}
-        </button>
+        </Link>
       </div>
     </article>
   )

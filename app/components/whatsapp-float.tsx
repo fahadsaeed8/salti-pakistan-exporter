@@ -6,10 +6,15 @@ export default function WhatsAppFloat() {
       href={brand.whatsappHref}
       target="_blank"
       rel="noreferrer"
-      className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-sm font-bold text-white shadow-lg"
+      className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg"
       aria-label="Chat on WhatsApp"
     >
-      WA
+      <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M16.01 3C9.39 3 4 8.36 4 14.95c0 2.1.55 4.14 1.6 5.94L4 29l8.3-1.57a12.1 12.1 0 0 0 3.71.58c6.62 0 12.01-5.36 12.01-11.95C28.02 8.36 22.63 3 16.01 3zm0 21.86c-1.8 0-3.55-.48-5.08-1.39l-.36-.21-4.9.93.94-4.77-.24-.38a9.8 9.8 0 0 1-1.51-5.09c0-5.44 4.46-9.86 9.95-9.86 5.48 0 9.94 4.42 9.94 9.86 0 5.45-4.46 9.91-9.74 9.91zm5.45-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.47-.88-.78-1.48-1.75-1.65-2.05-.18-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.28.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.1 3.19 5.07 4.47 1.89.82 2.63.89 3.58.75.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.58-.35z"
+        />
+      </svg>
     </a>
   )
 }

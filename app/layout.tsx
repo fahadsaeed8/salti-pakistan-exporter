@@ -7,6 +7,7 @@ import SiteFooter from '@/app/components/site-footer'
 import WhatsAppFloat from '@/app/components/whatsapp-float'
 import BackToTop from '@/app/components/back-to-top'
 import CatalogModal from '@/app/components/catalog-modal'
+import InquiryDrawer from '@/app/components/inquiry-drawer'
 import { brand } from '@/app/lib/brand'
 
 const outfit = Outfit({
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <WhatsAppFloat />
           <BackToTop />
           <CatalogModal />
+          <InquiryDrawer />
         </InquiryProvider>
       </body>
     </html>

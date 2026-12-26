@@ -69,8 +69,8 @@ export default function SiteHeader() {
                 </span>
               )}
             </Link>
-            <Link href="/contact" className="btn-primary py-2">
-              Request a Quote
+            <Link href={items.length > 0 ? '/inquiry' : '/quotation'} className="btn-primary py-2">
+              {items.length > 0 ? `Send inquiry (${items.length})` : 'Request a Quote'}
             </Link>
           </div>
           <button
@@ -104,8 +104,12 @@ export default function SiteHeader() {
             <Link href="/inquiry" className="block text-sm" onClick={() => setOpen(false)}>
               Inquiry list ({items.length})
             </Link>
-            <Link href="/contact" className="btn-primary" onClick={() => setOpen(false)}>
-              Request a Quote
+            <Link
+              href={items.length > 0 ? '/inquiry' : '/quotation'}
+              className="btn-primary"
+              onClick={() => setOpen(false)}
+            >
+              {items.length > 0 ? `Send inquiry (${items.length})` : 'Request a Quote'}
             </Link>
           </div>
         )}

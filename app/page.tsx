@@ -8,7 +8,7 @@ import { exportRegions, exportSteps, faqs, qualityPoints, shipmentSteps } from '
 import { productCategories, products } from '@/app/lib/products'
 
 const stats = [
-  ['20+', 'Catalog products'],
+  ['60', 'Catalog products'],
   ['6', 'Product families'],
   ['6', 'Export regions'],
   ['OEM', 'Private label'],
@@ -41,7 +41,7 @@ export default function HomePage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/contact"
+                href="/quotation"
                 className="inline-flex items-center justify-center rounded-md bg-salt-rose px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white transition hover:bg-salt-wine"
               >
                 Request a quotation
@@ -164,7 +164,21 @@ export default function HomePage() {
           </Link>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {products.slice(0, 9).map((product) => (
+          {products
+            .filter((product) =>
+              [
+                'pink-table-salt-fine',
+                'pink-table-salt-granule',
+                'salt-lamp-natural',
+                'salt-lamp-pyramid',
+                'tealight-heart',
+                'salt-bricks-and-tiles',
+                'animal-salt-lick',
+                'salt-foot-detox',
+                'salt-shot-glass',
+              ].includes(product.slug),
+            )
+            .map((product) => (
             <ProductCard key={product.slug} product={product} />
           ))}
         </div>
@@ -302,7 +316,7 @@ export default function HomePage() {
         <div className="rounded-3xl bg-white p-8 shadow-salt">
           <p className="text-sm leading-7 text-salt-ink/70">
             Share your company details and the product groups you buy. The export desk replies from
-            TervionGlobalExports@gmail.com.
+            tervionglobalexports@gmail.com.
           </p>
           <CatalogButton className="btn-primary mt-6">Email me the catalog</CatalogButton>
         </div>
