@@ -1,97 +1,86 @@
-'use client'
-
-import Image from 'next/image'
 import Link from 'next/link'
-import { SectionHeading } from '@/app/components/section-heading'
 import { brand } from '@/app/lib/brand'
-import { useLanguage } from '@/app/lib/language-context'
+
+const quickLinks = [
+  { href: '/products', label: 'Products' },
+  { href: '/inquiry', label: 'Start Your Inquiry' },
+  { href: '/private-label', label: 'Private Label' },
+  { href: '/how-we-export', label: 'How We Export' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/contact', label: 'Contact' },
+]
 
 export default function SiteFooter() {
-  const { lang } = useLanguage()
-  const isUr = lang === 'ur'
-  const address = isUr ? brand.addressUr : brand.addressEn
-
   return (
-    <footer className="border-t border-[#B8923D]/40 bg-[#0c0c0c] text-[#A39B90]">
-      <div className="mx-auto grid max-w-8xl gap-8 px-8 py-10 md:grid-cols-[1.6fr_1fr_1fr] md:px-14 lg:px-20">
+    <footer className="mt-10 border-t border-salt-blush/80 bg-white text-salt-ink">
+      <div className="section-wrap grid gap-10 py-14 md:grid-cols-3">
         <div>
-          <Link href="/" className="inline-flex">
-            <Image
-              src="/new-logo.png"
-              alt="Fahad Tractor Parts and Services logo"
-              width={460}
-              height={140}
-              className="h-24 w-80 object-contain md:w-96"
-            />
-          </Link>
-          <p className="mt-4 max-w-md text-sm leading-7">
-            {isUr ? brand.blurbUr : brand.blurbEn}
-          </p>
+          <p className="text-lg font-semibold">Head Office</p>
+          <div className="mt-4 space-y-1.5 text-sm leading-6 text-salt-ink/70">
+            <p>{brand.name}</p>
+            <p>{brand.origin}</p>
+            <p>Pakistan</p>
+            <p>
+              Email:{' '}
+              <a href={`mailto:${brand.email}`} className="hover:text-salt-rose">
+                {brand.email}
+              </a>
+            </p>
+            <p>
+              Phone:{' '}
+              <a href={`tel:${brand.phoneTel}`} className="hover:text-salt-rose">
+                {brand.whatsappDisplay}
+              </a>
+            </p>
+            <p>
+              WhatsApp:{' '}
+              <a href={brand.whatsappHref} className="hover:text-salt-rose">
+                {brand.whatsappDisplay}
+              </a>
+            </p>
+          </div>
         </div>
         <div>
-          <SectionHeading
-            as="h4"
-            variant="dark"
-            size="footer"
-            primaryEn="Quick"
-            accentEn="Contact"
-            primaryUr="فوری"
-            accentUr="رابطہ"
-            isUr={isUr}
-          />
-          <ul className="mt-3 space-y-1.5 text-sm">
-            {brand.phones.map((phone) => (
-              <li key={phone.tel}>
-                <a href={`tel:${phone.tel}`} translate="no" className={`notranslate ${phone.main ? 'font-semibold text-[#F5E8C8] hover:text-white' : 'hover:text-white'}`}>
-                  <span className={phone.main ? 'text-[#B8923D]' : 'text-slate-500'}>{isUr ? phone.labelUr : phone.labelEn}</span>
-                  <span className="mx-2 text-slate-600">·</span>
-                  <span className="tabular-nums">{isUr ? phone.displayUr : phone.displayEn}</span>
-                </a>
-              </li>
+          <p className="text-lg font-semibold">Quick Links</p>
+          <div className="mt-4 space-y-1.5 text-sm leading-6 text-salt-ink/70">
+            {quickLinks.map((link) => (
+              <Link key={link.href} href={link.href} className="block hover:text-salt-rose">
+                {link.label}
+              </Link>
             ))}
-          </ul>
-          <ul className="mt-3 space-y-1.5 text-sm">
-            {brand.emails.map((item) => (
-              <li key={item.address}>
-                <a
-                  href={`mailto:${item.address}`}
-                  translate="no"
-                  className={`notranslate ${item.main ? 'font-semibold text-[#F5E8C8] hover:text-white' : 'hover:text-white'}`}
-                >
-                  <span className={item.main ? 'text-[#B8923D]' : 'text-slate-500'}>{isUr ? item.labelUr : item.labelEn}</span>
-                  <span className="mx-2 text-slate-600">·</span>
-                  <span className="break-all">{item.address}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          </div>
         </div>
         <div>
-          <SectionHeading
-            as="h4"
-            variant="dark"
-            size="footer"
-            primaryEn="Address"
-            primaryUr="پتہ"
-            isUr={isUr}
-          />
-          <address
-            className="mt-3 text-sm not-italic leading-7"
-            dir={isUr ? 'rtl' : 'ltr'}
-            lang={isUr ? 'ur' : 'en'}
-          >
-            {address.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </address>
+          <p className="text-lg font-semibold">Export Inquiries</p>
+          <div className="mt-4 space-y-1.5 text-sm leading-6 text-salt-ink/70">
+            <p>Pink salt exporter · bulk, private label</p>
+            <p>and full-container supply.</p>
+            <p>Markets: Middle East, Far East, UK, Europe,</p>
+            <p>Canada.</p>
+            <Link href="/contact" className="mt-2 inline-block font-semibold text-salt-ink hover:text-salt-rose">
+              Request a quotation →
+            </Link>
+          </div>
         </div>
       </div>
-      <div className="border-t border-white/10 px-8 py-4 text-center font-mono text-xs text-[#6F675F] md:px-14 lg:px-20">
-        {isUr
-          ? `کاپی رائٹ 2026 ${brand.ur}۔ جملہ حقوق محفوظ ہیں۔`
-          : `Copyright 2026 ${brand.en}. All rights reserved.`}
+      <div className="border-t border-salt-blush/80 py-4 text-center text-xs text-salt-ink/55">
+        <p>
+          {brand.name} © {new Date().getFullYear()} · Pakistan ·{' '}
+          <Link href="/privacy" className="hover:text-salt-rose">
+            Privacy Policy
+          </Link>{' '}
+          ·{' '}
+          <Link href="/cookies" className="hover:text-salt-rose">
+            Cookie Policy
+          </Link>
+        </p>
+        <p className="mx-auto mt-2 max-w-5xl px-3">
+          Product photos include Wikimedia Commons images by Olga Ernst, Danishmaqbool, Edoderoo,
+          A.Savin, Poyraz 72, Miansari66, Sushant savla, Dawoodmajoka, Cantons-de-l&apos;Est,
+          Khsalinas, and Nainblueblue under Creative Commons or public-domain terms, plus free stock
+          photos from Pexels, Pixabay, and picjumbo, original Salty Pakistan catalog visuals, and
+          Pakistan port, truck, and loading footage from Pexels.
+        </p>
       </div>
     </footer>
   )
