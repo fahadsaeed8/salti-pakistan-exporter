@@ -20,23 +20,26 @@ export default function CatalogModal() {
   const [gmailUrl, setGmailUrl] = useState('')
 
   useEffect(() => {
-    const dismissed = window.sessionStorage.getItem('salty-catalog-dismissed')
+    const dismissed =
+      window.sessionStorage.getItem('salti-catalog-dismissed') ??
+      window.sessionStorage.getItem('salty-catalog-dismissed')
     if (!dismissed) {
       const timer = window.setTimeout(() => setOpen(true), 900)
       const openCatalog = () => setOpen(true)
-      window.addEventListener('salty-open-catalog', openCatalog)
+      window.addEventListener('salti-open-catalog', openCatalog)
       return () => {
         window.clearTimeout(timer)
-        window.removeEventListener('salty-open-catalog', openCatalog)
+        window.removeEventListener('salti-open-catalog', openCatalog)
       }
     }
     const openCatalog = () => setOpen(true)
-    window.addEventListener('salty-open-catalog', openCatalog)
-    return () => window.removeEventListener('salty-open-catalog', openCatalog)
+    window.addEventListener('salti-open-catalog', openCatalog)
+    return () => window.removeEventListener('salti-open-catalog', openCatalog)
   }, [])
 
   function close() {
-    window.sessionStorage.setItem('salty-catalog-dismissed', '1')
+    window.sessionStorage.setItem('salti-catalog-dismissed', '1')
+    window.sessionStorage.removeItem('salty-catalog-dismissed')
     setOpen(false)
   }
 
@@ -53,9 +56,10 @@ export default function CatalogModal() {
       `Interested in: ${interests}`,
       `Price-list updates: ${form.get('updates') ? 'Yes' : 'No'}`,
     ].join('\n')
-    setGmailUrl(openGmailCompose('Salty Pakistan catalog request', body))
+    setGmailUrl(openGmailCompose(`${brand.name} catalog request`, body))
     setSent(true)
-    window.sessionStorage.setItem('salty-catalog-dismissed', '1')
+    window.sessionStorage.setItem('salti-catalog-dismissed', '1')
+    window.sessionStorage.removeItem('salty-catalog-dismissed')
   }
 
   if (!open) return null

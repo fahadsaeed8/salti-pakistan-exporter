@@ -11,7 +11,7 @@ export default function CatalogButton({
     <button
       type="button"
       className={className}
-      onClick={() => window.dispatchEvent(new Event('salty-open-catalog'))}
+      onClick={() => window.dispatchEvent(new Event('salti-open-catalog'))}
     >
       {children}
     </button>

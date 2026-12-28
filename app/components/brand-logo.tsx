@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { brand } from '@/app/lib/brand'
 
 export function SaltMark({ className = 'h-12 w-12' }: { className?: string }) {
   return (
@@ -33,14 +34,17 @@ export function SaltMark({ className = 'h-12 w-12' }: { className?: string }) {
 
 export default function BrandLogo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="Salty Pakistan home">
+    <Link href="/" className="flex items-center gap-2.5" aria-label={`${brand.name}, ${brand.descriptor} home`}>
       <SaltMark className={compact ? 'h-10 w-10' : 'h-12 w-12'} />
       <span className="min-w-0 leading-none">
         <span className="block font-display text-[1.45rem] font-bold uppercase tracking-[0.06em] text-salt-rose">
-          Salty
+          {brand.short}
         </span>
         <span className="mt-1 block font-display text-[0.72rem] font-semibold uppercase tracking-[0.32em] text-salt-wine">
           Pakistan
+        </span>
+        <span className="mt-1.5 block whitespace-nowrap text-[0.52rem] font-semibold uppercase tracking-[0.12em] text-salt-ink/55">
+          {brand.descriptor}
         </span>
       </span>
     </Link>

@@ -19,7 +19,7 @@ export default function QuoteForm({ compact = false }: { compact?: boolean }) {
       '',
       String(form.get('message') ?? ''),
     ].join('\n')
-    setGmailUrl(openGmailCompose('Salty Pakistan quotation request', body))
+    setGmailUrl(openGmailCompose(`${brand.name} quotation request`, body))
     setSent(true)
   }
 

@@ -1,4 +1,4 @@
-# Salty Pakistan
+# Salti Pakistan
 
 Pink salt export website for wholesale, private label, and importer inquiries.
 

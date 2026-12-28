@@ -31,7 +31,7 @@ export default function AboutPage() {
 
       <div className="mt-14 grid gap-6 md:grid-cols-3">
         {[
-          ['Why Salty Pakistan salt', 'Salty Pakistan supplies natural rock salt from Pakistan’s Salt Range, used for cooking, decor, spa, and farm supply.'],
+          ['Why Salti Pakistan salt', 'Salti Pakistan supplies natural rock salt from Pakistan’s Salt Range, used for cooking, decor, spa, and farm supply.'],
           ['How orders are handled', 'Each inquiry is matched to grade, packing, and destination before production and loading are planned.'],
           ['Who we supply', 'Importers, wholesalers, distributors, spa brands, and private-label retailers.'],
         ].map(([title, text]) => (

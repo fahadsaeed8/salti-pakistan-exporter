@@ -7,7 +7,9 @@ export default function CookieSettingsPage() {
   const [cleared, setCleared] = useState(false)
 
   function clearStoredData() {
+    window.localStorage.removeItem('salti-pakistan-inquiry')
     window.localStorage.removeItem('salty-pakistan-inquiry')
+    window.sessionStorage.removeItem('salti-catalog-dismissed')
     window.sessionStorage.removeItem('salty-catalog-dismissed')
     setCleared(true)
   }

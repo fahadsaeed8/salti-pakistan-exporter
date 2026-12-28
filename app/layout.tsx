@@ -18,9 +18,9 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
-  title: `${brand.name} | Pink Salt Exporter`,
+  title: `${brand.name} | ${brand.descriptor}`,
   description:
-    'Salty Pakistan supplies pink salt from Pakistan for importers, private-label brands, and wholesale buyers. Edible salt, lamps, tiles, bath salt, lick salt, and export packing.',
+    `${brand.name} supplies pink salt from Pakistan for importers, private-label brands, and wholesale buyers. Edible salt, lamps, tiles, bath salt, lick salt, and export packing.`,
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

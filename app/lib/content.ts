@@ -1,7 +1,7 @@
 export const faqs = [
   {
-    q: 'What does Salty Pakistan supply?',
-    a: 'Salty Pakistan supplies pink salt and related products from Pakistan: edible pink and black salt, rock lumps, salt lamps, candle holders, tiles, bricks, cooking slabs, bath and wellness items, animal lick salt, and private-label packs.',
+    q: 'What does Salti Pakistan supply?',
+    a: 'Salti Pakistan supplies pink salt and related products from Pakistan: edible pink and black salt, rock lumps, salt lamps, candle holders, tiles, bricks, cooking slabs, bath and wellness items, animal lick salt, and private-label packs.',
   },
   {
     q: 'Do you work with importers and private-label brands?',

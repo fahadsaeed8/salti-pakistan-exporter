@@ -1,6 +1,7 @@
 export const brand = {
-  name: 'Salty Pakistan',
-  short: 'Salty',
+  name: 'Salti Pakistan',
+  short: 'Salti',
+  descriptor: 'Pink Salt Exporter',
   tagline: 'Pink salt from Pakistan',
   email: 'tervionglobalexports@gmail.com',
   whatsappDisplay: '+92 313 4426717',

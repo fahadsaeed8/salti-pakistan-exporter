@@ -28,7 +28,8 @@ type InquiryContextValue = {
 }
 
 const InquiryContext = createContext<InquiryContextValue | null>(null)
-const STORAGE_KEY = 'salty-pakistan-inquiry'
+const STORAGE_KEY = 'salti-pakistan-inquiry'
+const LEGACY_STORAGE_KEY = 'salty-pakistan-inquiry'
 
 function itemId(slug: string, options: InquiryOption[]) {
   return `${slug}::${options.map((option) => `${option.label}=${option.value}`).join('|')}`
@@ -57,7 +58,7 @@ export function InquiryProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY)
+      const raw = window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem(LEGACY_STORAGE_KEY)
       if (raw) {
         const parsed = JSON.parse(raw) as Array<Partial<InquiryItem> & { slug?: string; name?: string }>
         setItems(parsed.map(normalizeItem).filter((item): item is InquiryItem => item !== null))
@@ -72,6 +73,7 @@ export function InquiryProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!ready) return
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
+    window.localStorage.removeItem(LEGACY_STORAGE_KEY)
   }, [items, ready])
 
   const value = useMemo<InquiryContextValue>(

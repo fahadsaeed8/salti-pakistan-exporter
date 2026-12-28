@@ -1,9 +1,10 @@
 import QuotationBrowser from '@/app/quotation/quotation-browser'
+import { brand } from '@/app/lib/brand'
 
 export const metadata = {
-  title: 'Request a quotation | Salty Pakistan',
+  title: `Request a quotation | ${brand.name}`,
   description:
-    'Browse the full Salty Pakistan catalog and send one quotation request for edible salt, lamps, candle holders, tiles, wellness items, and animal lick salt.',
+    `Browse the full ${brand.name} catalog and send one quotation request for edible salt, lamps, candle holders, tiles, wellness items, and animal lick salt.`,
 }
 
 export default function QuotationPage() {

@@ -62,7 +62,7 @@ export default function InquiryPage() {
         return `- ${item.name} · ${item.quantity} ${item.unit}${options ? ` · ${options}` : ''}`
       }),
     ]
-    setGmailUrl(openGmailCompose('Salty Pakistan inquiry', lines.join('\n')))
+    setGmailUrl(openGmailCompose(`${brand.name} inquiry`, lines.join('\n')))
     setSent(true)
     setStep(4)
     clear()

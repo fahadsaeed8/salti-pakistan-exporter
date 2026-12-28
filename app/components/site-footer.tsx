@@ -32,7 +32,9 @@ export default function SiteFooter() {
             <div className="inline-flex rounded-2xl bg-white px-3 py-2">
               <BrandLogo />
             </div>
-            <p className="mt-3 text-sm text-white/65">{brand.tagline}</p>
+            <p className="mt-3 text-sm text-white/65">
+              {brand.descriptor} · {brand.tagline}
+            </p>
           </div>
           <Link href="/quotation" className="btn-primary w-fit">
             Request a quotation
@@ -103,7 +105,7 @@ export default function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="section-wrap py-5 pb-24 text-center text-xs text-white/55 md:pb-5">
           <p>
-            <strong className="font-semibold text-white">{brand.name}</strong> © {new Date().getFullYear()} · Lahore,
+            <strong className="font-semibold text-white">{brand.name}</strong> · {brand.descriptor} © {new Date().getFullYear()} · Lahore,
             Pakistan ·{' '}
             <Link href="/privacy" className="underline underline-offset-2 hover:text-white">
               Privacy Policy
