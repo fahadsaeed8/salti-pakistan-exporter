@@ -8,6 +8,8 @@ export const brand = {
   phoneTel: '+923134426717',
   location: 'Pakistan',
   origin: 'Khewra salt range, Pakistan',
+  address: '98B Broadway, DHA Phase 8',
+  city: 'Lahore, Pakistan',
 } as const
 
 export const navLinks = [

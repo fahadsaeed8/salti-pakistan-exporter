@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import QuoteForm from '@/app/components/quote-form'
+import { BrandName } from '@/app/components/brand-name'
 
 const packs = [
   ['Edible salt', 'Stand-up pouches, pillow pouches, jars, shakers, and grinder bottles in buyer fill weights.'],
@@ -12,9 +13,9 @@ export default function PrivateLabelPage() {
   return (
     <div className="section-wrap py-12">
       <p className="eyebrow">Private label</p>
-      <h1 className="mt-2 max-w-3xl font-display text-5xl">Pack Salty Pakistan pink salt under your brand</h1>
+      <h1 className="mt-2 max-w-3xl font-display text-5xl">Pack <BrandName /> pink salt under your brand</h1>
       <p className="mt-4 max-w-2xl text-sm leading-7 text-salt-ink/75">
-        Salty Pakistan prepares private-label lots for importers and brand owners. Share the pack
+        <BrandName /> prepares private-label lots for importers and brand owners. Share the pack
         style, fill weight, and artwork, then receive a written quotation before production.
       </p>
       <div className="mt-10 grid gap-4 md:grid-cols-2">

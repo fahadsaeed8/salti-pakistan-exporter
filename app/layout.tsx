@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Fraunces, Outfit } from 'next/font/google'
+import { Poppins } from 'next/font/google'
 import './globals.css'
 import { InquiryProvider } from '@/app/components/inquiry-provider'
 import SiteHeader from '@/app/components/site-header'
@@ -8,16 +8,13 @@ import WhatsAppFloat from '@/app/components/whatsapp-float'
 import BackToTop from '@/app/components/back-to-top'
 import CatalogModal from '@/app/components/catalog-modal'
 import InquiryDrawer from '@/app/components/inquiry-drawer'
+import HashScroll from '@/app/components/hash-scroll'
 import { brand } from '@/app/lib/brand'
 
-const outfit = Outfit({
+const poppins = Poppins({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
-})
-
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  variable: '--font-display',
 })
 
 export const metadata: Metadata = {
@@ -29,9 +26,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${outfit.variable} ${fraunces.variable} font-sans`}>
+      <body className={`${poppins.variable} font-sans`}>
         <InquiryProvider>
           <SiteHeader />
+          <HashScroll />
           <main>{children}</main>
           <SiteFooter />
           <WhatsAppFloat />

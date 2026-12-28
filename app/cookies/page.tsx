@@ -1,4 +1,5 @@
 import { brand } from '@/app/lib/brand'
+import { gmailComposeUrl } from '@/app/lib/gmail'
 
 export default function CookiesPage() {
   return (
@@ -16,7 +17,7 @@ export default function CookiesPage() {
         </p>
         <p>
           You can clear this stored data from your browser settings. Questions can be sent to{' '}
-          <a className="font-semibold text-salt-rose" href={`mailto:${brand.email}`}>
+          <a className="font-semibold text-salt-rose" href={gmailComposeUrl()} target="_blank" rel="noreferrer">
             {brand.email}
           </a>
           .

@@ -1,20 +1,23 @@
 'use client'
 
 import { FormEvent, useEffect, useState } from 'react'
+import { BrandName } from '@/app/components/brand-name'
 import { brand } from '@/app/lib/brand'
+import { openGmailCompose } from '@/app/lib/gmail'
 
 const INTERESTS = [
   'Edible salt',
   'Salt lamps',
   'Candle holders',
-  'Tiles and slabs',
-  'Bath and spa salt',
+  'Tiles, bricks & cooking slabs',
+  'Bath & wellness',
   'Animal lick salt',
 ]
 
 export default function CatalogModal() {
   const [open, setOpen] = useState(false)
   const [sent, setSent] = useState(false)
+  const [gmailUrl, setGmailUrl] = useState('')
 
   useEffect(() => {
     const dismissed = window.sessionStorage.getItem('salty-catalog-dismissed')
@@ -39,6 +42,18 @@ export default function CatalogModal() {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const interests = form.getAll('interest').join(', ') || 'Not specified'
+    const body = [
+      `Name: ${form.get('name')}`,
+      `Company: ${form.get('company')}`,
+      `Email: ${form.get('email')}`,
+      `Country: ${form.get('country')}`,
+      `Phone / WhatsApp: ${form.get('phone') || 'Not specified'}`,
+      `Interested in: ${interests}`,
+      `Price-list updates: ${form.get('updates') ? 'Yes' : 'No'}`,
+    ].join('\n')
+    setGmailUrl(openGmailCompose('Salty Pakistan catalog request', body))
     setSent(true)
     window.sessionStorage.setItem('salty-catalog-dismissed', '1')
   }
@@ -51,11 +66,11 @@ export default function CatalogModal() {
         <div className="hidden bg-salt-deep p-8 text-white md:block">
           <p className="eyebrow text-salt-petal">Free product catalog</p>
           <h2 className="mt-4 font-display text-4xl leading-tight">
-            Request the Salty Pakistan product sheet
+            Request the <BrandName /> product sheet
           </h2>
           <p className="mt-4 text-sm leading-7 text-white/75">
-            Grades, packing options, and private-label notes for edible salt, lamps, tiles, and spa
-            salt. Sent to your business email as a PDF.
+            Grades, packing options, and private-label notes for edible salt, lamps, candle holders,
+            tiles, bath and wellness items, and animal lick salt. Sent to your business email as a PDF.
           </p>
           <ul className="mt-8 space-y-3 text-sm text-white/85">
             <li>Photos, grades, and packing for the main product families</li>
@@ -76,11 +91,16 @@ export default function CatalogModal() {
             <div className="py-10">
               <h3 className="font-display text-3xl text-salt-ink">Thank you</h3>
               <p className="mt-3 text-sm leading-7 text-salt-ink/70">
-                Your catalog request is noted. The export desk will reply from {brand.email}.
+                Gmail should open with the catalog request addressed to {brand.email}. Send the email from Gmail to complete the request.
               </p>
-              <button type="button" onClick={close} className="btn-primary mt-6">
-                Continue browsing
-              </button>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href={gmailUrl} target="_blank" rel="noreferrer" className="btn-primary">
+                  Open Gmail
+                </a>
+                <button type="button" onClick={close} className="btn-outline">
+                  Continue browsing
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={onSubmit} className="space-y-4">

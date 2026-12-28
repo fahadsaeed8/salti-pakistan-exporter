@@ -6,7 +6,9 @@ import { FormEvent, useMemo, useState } from 'react'
 import InquirySteps from '@/app/components/inquiry-steps'
 import QuantityStepper from '@/app/components/quantity-stepper'
 import { useInquiry } from '@/app/components/inquiry-provider'
+import { BrandName } from '@/app/components/brand-name'
 import { brand } from '@/app/lib/brand'
+import { openGmailCompose } from '@/app/lib/gmail'
 import {
   bagCount,
   formatKg,
@@ -32,6 +34,7 @@ export default function InquiryPage() {
   const { items, ready, updateQuantity, removeItem, clear } = useInquiry()
   const [step, setStep] = useState(2)
   const [sent, setSent] = useState(false)
+  const [gmailUrl, setGmailUrl] = useState('')
 
   const totalKg = useMemo(
     () => items.reduce((sum, item) => sum + (netWeightKg(item.quantity, item.unit) ?? 0), 0),
@@ -59,9 +62,7 @@ export default function InquiryPage() {
         return `- ${item.name} · ${item.quantity} ${item.unit}${options ? ` · ${options}` : ''}`
       }),
     ]
-    const mail = document.createElement('a')
-    mail.href = `mailto:${brand.email}?subject=${encodeURIComponent('Salty Pakistan inquiry')}&body=${encodeURIComponent(lines.join('\n'))}`
-    mail.click()
+    setGmailUrl(openGmailCompose('Salty Pakistan inquiry', lines.join('\n')))
     setSent(true)
     setStep(4)
     clear()
@@ -81,14 +82,20 @@ export default function InquiryPage() {
       <div className="section-wrap py-12">
         <InquirySteps current={4} />
         <div className="mt-8 rounded-3xl bg-white p-8 shadow-salt">
-          <h1 className="font-display text-4xl">Inquiry sent</h1>
+          <h1 className="font-display text-4xl">Inquiry ready in Gmail</h1>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-salt-ink/70">
-            Thank you. The Salty Pakistan export desk will reply from {brand.email} or on WhatsApp with
-            price, packing, lead time, and the shipping term discussed for your order.
+            Gmail should open with your inquiry addressed to {brand.email}. Send that email so the{' '}
+            <BrandName /> export desk can reply with price, packing, lead time, and the shipping term
+            discussed for your order.
           </p>
-          <Link href="/quotation" className="btn-primary mt-6">
-            Browse products
-          </Link>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={gmailUrl} target="_blank" rel="noreferrer" className="btn-primary">
+              Open Gmail
+            </a>
+            <Link href="/quotation" className="btn-outline">
+              Browse products
+            </Link>
+          </div>
         </div>
       </div>
     )

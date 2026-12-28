@@ -2,22 +2,38 @@
 
 import { FormEvent, useState } from 'react'
 import { brand } from '@/app/lib/brand'
+import { openGmailCompose } from '@/app/lib/gmail'
 
 export default function QuoteForm({ compact = false }: { compact?: boolean }) {
   const [sent, setSent] = useState(false)
+  const [gmailUrl, setGmailUrl] = useState('')
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const body = [
+      `Name: ${form.get('name')}`,
+      `Company: ${form.get('company')}`,
+      `Email: ${form.get('email')}`,
+      `Country: ${form.get('country')}`,
+      '',
+      String(form.get('message') ?? ''),
+    ].join('\n')
+    setGmailUrl(openGmailCompose('Salty Pakistan quotation request', body))
     setSent(true)
   }
 
   if (sent) {
     return (
       <div className="rounded-3xl bg-white p-8 shadow-salt">
-        <h3 className="font-display text-3xl">Inquiry received</h3>
+        <h3 className="font-display text-3xl">Inquiry ready to send</h3>
         <p className="mt-3 text-sm leading-7 text-salt-ink/70">
-          Thank you. The Salty Pakistan export desk will reply at {brand.email} or on WhatsApp.
+          Gmail should open with the quotation details addressed to {brand.email}. Send the email from
+          Gmail, or message the desk on WhatsApp.
         </p>
+        <a href={gmailUrl} target="_blank" rel="noreferrer" className="btn-primary mt-6">
+          Open Gmail
+        </a>
       </div>
     )
   }

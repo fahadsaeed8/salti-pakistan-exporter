@@ -63,21 +63,16 @@ export default function ExportReel({ variant = 'panel' }: { variant?: 'panel' | 
 
   const hero = variant === 'hero'
 
-  return (
+  const reel = (
     <div
       className={`relative overflow-hidden bg-black bg-cover bg-center ${
-        hero ? 'rounded-[1.75rem] shadow-2xl' : 'rounded-2xl'
+        hero ? 'rounded-[1.35rem]' : 'rounded-2xl'
       }`}
       style={{ backgroundImage: `url(${clip.poster})` }}
     >
-      {hero && (
-        <p className="absolute right-3 top-3 z-10 rounded-full bg-salt-rose px-3 py-1 text-[11px] font-semibold text-white">
-          Our recent shipment
-        </p>
-      )}
       <video
         ref={videoRef}
-        className={hero ? 'h-[420px] w-full object-cover object-center md:h-[480px]' : 'h-52 w-full object-cover object-center md:h-64'}
+        className={hero ? 'h-[380px] w-full object-cover object-center md:h-[440px]' : 'h-52 w-full object-cover object-center md:h-64'}
         autoPlay
         muted
         playsInline
@@ -97,6 +92,20 @@ export default function ExportReel({ variant = 'panel' }: { variant?: 'panel' | 
       >
         {hero ? 'At the port, ready for export' : clip.label}
       </p>
+    </div>
+  )
+
+  if (!hero) return reel
+
+  return (
+    <div className="rounded-[1.9rem] bg-gradient-to-br from-[#f6d5d8] via-[#c45c6c] to-[#6b2a38] p-[3px] shadow-[0_24px_60px_rgba(0,0,0,0.4)]">
+      <div className="rounded-[1.75rem] bg-[#1a1014] p-2.5">
+        <div className="mb-2.5 flex items-center justify-between gap-3 px-1.5 pt-1">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-salt-petal">Export reel</p>
+          <p className="rounded-full bg-salt-rose px-2.5 py-1 text-[10px] font-semibold text-white">Our recent shipment</p>
+        </div>
+        {reel}
+      </div>
     </div>
   )
 }

@@ -20,8 +20,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ['var(--font-display)', 'Georgia', 'serif'],
-        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['var(--font-sans)', 'Poppins', 'sans-serif'],
+        sans: ['var(--font-sans)', 'Poppins', 'sans-serif'],
       },
       boxShadow: {
         salt: '0 18px 50px rgba(58, 28, 36, 0.12)',

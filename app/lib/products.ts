@@ -674,47 +674,215 @@ export const productCategories = [
   {
     title: 'Edible Pink Salt',
     text: 'Pink and black salt in fine and granule grades, plus rock salt lumps. Bulk bags, pouches, jars, and grinders.',
-    href: '/products?q=salt',
+    href: '/products?category=Edible%20salt',
     image: '/images/categories/edible-salt.jpg',
     badge: 'MOQ from 25 tons (bulk)',
   },
   {
     title: 'Salt Lamps',
     text: 'Natural, fancy-shape, USB, basket, and figurine lamps for wholesale, spa retail, and gift programs.',
-    href: '/products?q=lamp',
+    href: '/products?category=Salt%20lamps',
     image: '/images/categories/salt-lamp.jpg',
     badge: 'MOQ from 100 pcs per design',
   },
   {
     title: 'Tea Light Candle Holders',
     text: 'Natural and carved salt holders for home decor, hospitality, and seasonal gift lines.',
-    href: '/products?q=candle',
+    href: '/products?category=Candle%20holders',
     image: '/images/categories/candle-holder.jpg',
     badge: 'Mixed designs per container',
   },
   {
     title: 'Salt Tiles, Bricks and Cooking Slabs',
     text: 'Tiles and bricks for salt rooms and walls, plus food-grade cooking tiles and serving trays.',
-    href: '/products?q=tile',
+    href: '/products?category=Tiles%20and%20slabs',
     image: '/images/categories/salt-tiles.jpg',
     badge: 'MOQ from 1,000 pcs',
   },
   {
     title: 'Animal Lick Salt',
     text: 'Natural mineral lick salt for livestock, on rope or in blocks, packed for bulk shipment.',
-    href: '/products?q=lick',
+    href: '/products?category=Animal%20lick',
     image: '/images/categories/animal-lick.jpg',
     badge: 'Bulk / container loads',
   },
   {
     title: 'Bath and Wellness',
     text: 'Bath soap, massage stones, rollers, mortar sets, and shot glasses, with private-label packing available.',
-    href: '/products?q=bath',
+    href: '/products?category=Bath%20and%20wellness',
     image: '/images/categories/bath-wellness.jpg',
     badge: 'Private label available',
   },
 ]
 
+export const productLines = {
+  'pink-fine': {
+    label: 'Pink salt – fine',
+    category: 'Edible salt',
+    slugs: ['pink-table-salt-fine'],
+  },
+  'pink-granule': {
+    label: 'Pink salt – granule',
+    category: 'Edible salt',
+    slugs: ['pink-table-salt-granule'],
+  },
+  black: {
+    label: 'Black salt',
+    category: 'Edible salt',
+    slugs: ['black-salt-fine', 'black-salt-granule'],
+  },
+  rock: {
+    label: 'Rock salt lumps',
+    category: 'Edible salt',
+    slugs: ['pink-rock-salt-lumps'],
+  },
+  natural: {
+    label: 'Natural shape',
+    category: 'Salt lamps',
+    slugs: ['salt-lamp-aroma-natural', 'salt-lamp-natural', 'salt-lamp-white-natural'],
+  },
+  fancy: {
+    label: 'Fancy shapes',
+    category: 'Salt lamps',
+    slugs: [
+      'salt-lamp-angel',
+      'salt-lamp-brick',
+      'salt-lamp-cylinder-ring',
+      'salt-lamp-diamond',
+      'salt-lamp-egg',
+      'salt-lamp-fire-bowl',
+      'salt-lamp-football',
+      'salt-lamp-globe',
+      'salt-lamp-leaf-fire-bowl',
+      'salt-lamp-mushroom',
+      'salt-lamp-pearl',
+      'salt-lamp-pyramid',
+      'salt-lamp-rings-fire-bowl',
+      'salt-lamp-table',
+      'salt-lamp-tear-drop',
+      'salt-lamp-vase',
+      'salt-lamp-white-cylinder',
+      'salt-lamp-white-globe',
+      'salt-lamp-white-pyramid',
+    ],
+  },
+  usb: {
+    label: 'USB lamps',
+    category: 'Salt lamps',
+    slugs: [
+      'usb-salt-lamp-fire-bowl',
+      'usb-salt-lamp-flower-bowl',
+      'usb-salt-lamp-globe',
+      'usb-salt-lamp-natural',
+      'usb-salt-lamp-pyramid',
+    ],
+  },
+  basket: {
+    label: 'Basket lamps',
+    category: 'Salt lamps',
+    slugs: ['salt-lamp-steel-basket', 'salt-lamp-wooden-basket'],
+  },
+  figurine: {
+    label: 'Animal figurines',
+    category: 'Salt lamps',
+    slugs: ['salt-lamp-cat', 'salt-lamp-dolphin', 'salt-lamp-eagle', 'salt-lamp-elephant', 'salt-lamp-rabbit'],
+  },
+} as const
+
+export type ProductLineId = keyof typeof productLines
+
+export const productNavColumns = [
+  {
+    title: 'Edible salt',
+    href: '/products?category=Edible%20salt',
+    allLabel: 'All edible salt',
+    items: [
+      { label: 'Pink salt – fine', href: '/products?line=pink-fine' },
+      { label: 'Pink salt – granule', href: '/products?line=pink-granule' },
+      { label: 'Black salt', href: '/products?line=black' },
+      { label: 'Rock salt lumps', href: '/products?line=rock' },
+    ],
+  },
+  {
+    title: 'Salt lamps',
+    href: '/products?category=Salt%20lamps',
+    items: [
+      { label: 'Natural shape', href: '/products?line=natural' },
+      { label: 'Fancy shapes', href: '/products?line=fancy' },
+      { label: 'USB lamps', href: '/products?line=usb' },
+      { label: 'Basket lamps', href: '/products?line=basket' },
+      { label: 'Animal figurines', href: '/products?line=figurine' },
+    ],
+  },
+] as const
+
+export const productNavLinks = [
+  { title: 'Candle holders', href: '/products?category=Candle%20holders' },
+  { title: 'Tiles, bricks & cooking slabs', href: '/products?category=Tiles%20and%20slabs' },
+  { title: 'Bath & wellness', href: '/products?category=Bath%20and%20wellness' },
+  { title: 'Animal lick salt', href: '/products?category=Animal%20lick' },
+] as const
+
 export function getProduct(slug: string) {
   return products.find((product) => product.slug === slug)
+}
+
+export function getProductLine(line: string) {
+  if (line in productLines) return productLines[line as ProductLineId]
+  return null
+}
+
+export function productMatchesLine(slug: string, line: string) {
+  const activeLine = getProductLine(line)
+  return !activeLine || (activeLine.slugs as readonly string[]).includes(slug)
+}
+
+const categorySearchAliases: Record<string, string[]> = {
+  'Edible salt': ['Edible salt', 'All edible salt'],
+  'Salt lamps': ['Salt lamps', 'Salt lamp'],
+  'Candle holders': ['Candle holders', 'Tea light candle holders', 'Tea light candle holder'],
+  'Tiles and slabs': ['Tiles and slabs', 'Tiles, bricks & cooking slabs', 'Salt tiles, bricks and cooking slabs'],
+  'Bath and wellness': ['Bath and wellness', 'Bath & wellness'],
+  'Animal lick': ['Animal lick', 'Animal lick salt', 'Animal salt lick'],
+}
+
+function normalizeSearch(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[–—-]/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+}
+
+function productSearchText(product: Product) {
+  const line = Object.values(productLines).find((entry) =>
+    (entry.slugs as readonly string[]).includes(product.slug),
+  )
+  return normalizeSearch(
+    [
+      product.name,
+      product.category,
+      product.summary,
+      product.description,
+      ...product.grades,
+      ...product.packing,
+      ...product.uses,
+      ...product.specs,
+      line?.label ?? '',
+      ...(categorySearchAliases[product.category] ?? []),
+    ].join(' '),
+  )
+}
+
+export function productMatchesQuery(product: Product, query: string) {
+  const value = normalizeSearch(query)
+  if (!value) return true
+  const haystack = productSearchText(product)
+  if (haystack.includes(value)) return true
+  return value.split(' ').every((token) => {
+    if (haystack.includes(token)) return true
+    if (token.endsWith('s') && haystack.includes(token.slice(0, -1))) return true
+    return false
+  })
 }

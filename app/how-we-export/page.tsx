@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { exportSteps, qualityPoints, shipmentSteps } from '@/app/lib/content'
+import { exportRegions, exportSteps, qualityPoints, shipmentSteps } from '@/app/lib/content'
 
 export default function HowWeExportPage() {
   return (
@@ -51,6 +51,17 @@ export default function HowWeExportPage() {
             <li key={point}>• {point}</li>
           ))}
         </ul>
+      </div>
+      <div id="export-regions" className="mt-12 scroll-mt-28 rounded-3xl bg-salt-wine p-8 text-white">
+        <p className="eyebrow text-salt-petal">Export regions</p>
+        <h2 className="mt-2 font-display text-3xl">Supplying buyers across key markets</h2>
+        <div className="mt-6 flex flex-wrap gap-3">
+          {exportRegions.map((region) => (
+            <span key={region} className="rounded-full bg-white/10 px-4 py-2 text-sm">
+              {region}
+            </span>
+          ))}
+        </div>
       </div>
       <Link href="/quotation" className="btn-primary mt-10">
         Start an export inquiry

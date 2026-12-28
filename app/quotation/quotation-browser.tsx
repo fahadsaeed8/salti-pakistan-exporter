@@ -4,9 +4,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import QuoteForm from '@/app/components/quote-form'
+import { BrandName } from '@/app/components/brand-name'
 import { useInquiry } from '@/app/components/inquiry-provider'
-import { products, quotationGroups } from '@/app/lib/products'
+import { productMatchesQuery, products, quotationGroups } from '@/app/lib/products'
 import { brand } from '@/app/lib/brand'
+import { gmailComposeUrl } from '@/app/lib/gmail'
 
 export default function QuotationBrowser() {
   const { items } = useInquiry()
@@ -15,9 +17,7 @@ export default function QuotationBrowser() {
   const filtered = useMemo(() => {
     const value = query.trim().toLowerCase()
     if (!value) return products
-    return products.filter((product) =>
-      [product.name, product.category, product.summary, ...product.grades].join(' ').toLowerCase().includes(value),
-    )
+    return products.filter((product) => productMatchesQuery(product, value))
   }, [query])
 
   return (
@@ -27,7 +27,7 @@ export default function QuotationBrowser() {
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-salt-petal">Request a quotation</p>
           <h1 className="mt-3 font-display text-5xl">Start your inquiry</h1>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-white/80">
-            Choose products from the full Salty Pakistan range, add them to the inquiry list, then send
+            Choose products from the full <BrandName /> range, add them to the inquiry list, then send
             destination and packing details. The export desk replies by email with a written quotation.
           </p>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
@@ -124,7 +124,7 @@ export default function QuotationBrowser() {
             <h2 className="mt-2 font-display text-3xl">Need a written quotation?</h2>
             <p className="mt-3 text-sm leading-7 text-salt-ink/70">
               Add the selected products, destination port, and packing notes. You can also email{' '}
-              <a className="font-semibold text-salt-rose" href={`mailto:${brand.email}`}>
+              <a className="font-semibold text-salt-rose" href={gmailComposeUrl()} target="_blank" rel="noreferrer">
                 {brand.email}
               </a>
               .

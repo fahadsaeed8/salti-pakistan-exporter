@@ -1,19 +1,20 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { BrandName, BrandText } from '@/app/components/brand-name'
 import { exportRegions, qualityPoints } from '@/app/lib/content'
 
 export default function AboutPage() {
   return (
     <div className="section-wrap py-12">
       <p className="eyebrow">About</p>
-      <h1 className="mt-2 max-w-3xl font-display text-5xl">Salty Pakistan packs pink salt for world buyers</h1>
+      <h1 className="mt-2 max-w-3xl font-display text-5xl"><BrandName /> packs pink salt for world buyers</h1>
       <div className="mt-8 grid items-center gap-10 md:grid-cols-2">
         <div className="relative min-h-[340px] overflow-hidden rounded-3xl">
           <Image src="/images/export/salt-packing.jpg" alt="Workers packing pink salt slabs in Pakistan" fill className="object-cover" />
         </div>
         <div className="space-y-4 text-sm leading-7 text-salt-ink/75">
           <p>
-            Salty Pakistan is a pink salt export desk working from Pakistan. The range
+            <BrandName /> is a pink salt export desk working from Pakistan. The range
             covers edible pink and black salt, rock lumps, lamps, tiles, bricks, cooking slabs,
             candle holders, bath and wellness items, and animal lick salt.
           </p>
@@ -35,8 +36,8 @@ export default function AboutPage() {
           ['Who we supply', 'Importers, wholesalers, distributors, spa brands, and private-label retailers.'],
         ].map(([title, text]) => (
           <div key={title} className="rounded-3xl bg-white p-6 shadow-salt">
-            <h2 className="font-display text-2xl">{title}</h2>
-            <p className="mt-3 text-sm leading-7 text-salt-ink/70">{text}</p>
+            <h2 className="font-display text-2xl"><BrandText text={title} /></h2>
+            <p className="mt-3 text-sm leading-7 text-salt-ink/70"><BrandText text={text} /></p>
           </div>
         ))}
       </div>

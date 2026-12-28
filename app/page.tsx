@@ -4,15 +4,18 @@ import CatalogButton from '@/app/components/catalog-button'
 import ExportReel from '@/app/components/export-reel'
 import ProductCard from '@/app/components/product-card'
 import QuoteForm from '@/app/components/quote-form'
+import { BrandName, BrandText } from '@/app/components/brand-name'
 import { exportRegions, exportSteps, faqs, qualityPoints, shipmentSteps } from '@/app/lib/content'
 import { productCategories, products } from '@/app/lib/products'
 
 const stats = [
-  ['60', 'Catalog products'],
-  ['6', 'Product families'],
-  ['6', 'Export regions'],
-  ['OEM', 'Private label'],
+  { value: String(products.length), label: 'Catalog products', href: '/quotation', hint: 'Open the full catalog' },
+  { value: String(productCategories.length), label: 'Product families', href: '/products', hint: 'Browse every family' },
+  { value: String(exportRegions.length), label: 'Export regions', href: '/how-we-export#export-regions', hint: 'See supply markets' },
+  { value: 'OEM', label: 'Private label', href: '/private-label', hint: 'Pack under your brand' },
 ]
+
+const homeFaqs = faqs.slice(0, faqs.findIndex((item) => item.q === 'Do you supply samples?') + 1)
 
 export default function HomePage() {
   return (
@@ -35,7 +38,7 @@ export default function HomePage() {
               Pink Salt Exporter From Pakistan
             </h1>
             <p className="mt-5 max-w-xl text-base leading-8 text-white/85">
-              Salty Pakistan supplies bulk, private-label, and full-container loads of pink salt,
+              <BrandName /> supplies bulk, private-label, and full-container loads of pink salt,
               salt lamps, and salt products for importers and distributors in the Middle East, Far
               East, UK, Europe, and Canada.
             </p>
@@ -73,11 +76,11 @@ export default function HomePage() {
           </div>
         </div>
         <div>
-          <p className="eyebrow">About Salty Pakistan</p>
+          <p className="eyebrow">About <BrandName /></p>
           <h2 className="mt-3 font-display text-4xl">Packed in Pakistan for importers and private-label brands</h2>
           <div className="mt-4 space-y-4 text-sm leading-7 text-salt-ink/75">
             <p>
-              Salty Pakistan is a pink salt export desk supplying edible pink salt, black
+              <BrandName /> is a pink salt export desk supplying edible pink salt, black
               salt, rock lumps, lamps, tiles, bricks, candle holders, animal lick salt, and bath and
               wellness products.
             </p>
@@ -98,11 +101,16 @@ export default function HomePage() {
 
       <section className="bg-white py-12">
         <div className="section-wrap grid gap-4 md:grid-cols-4">
-          {stats.map(([value, label]) => (
-            <div key={label} className="rounded-3xl bg-salt-cream p-6 text-center">
-              <p className="font-display text-4xl text-salt-wine">{value}</p>
-              <p className="mt-2 text-sm text-salt-ink/70">{label}</p>
-            </div>
+          {stats.map((stat) => (
+            <Link
+              key={stat.label}
+              href={stat.href}
+              className="rounded-3xl bg-salt-cream p-6 text-center transition hover:-translate-y-0.5 hover:shadow-salt"
+            >
+              <p className="font-display text-4xl text-salt-wine">{stat.value}</p>
+              <p className="mt-2 text-sm text-salt-ink/70">{stat.label}</p>
+              <p className="mt-2 text-xs font-semibold text-salt-rose">{stat.hint} →</p>
+            </Link>
           ))}
         </div>
       </section>
@@ -111,7 +119,7 @@ export default function HomePage() {
         <div className="section-wrap">
           <p className="eyebrow">Product range</p>
           <h2 className="mt-2 max-w-3xl font-display text-4xl">
-            Salty Pakistan products for importers and private-label brands
+            <BrandName /> products for importers and private-label brands
           </h2>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-salt-ink/70">
             Natural rock salt from Pakistan’s Salt Range, processed, graded, and packed to the buyer
@@ -235,7 +243,7 @@ export default function HomePage() {
             <p className="eyebrow">Processing and checking</p>
             <h2 className="mt-3 font-display text-4xl">Processed, packed, and checked in Pakistan</h2>
             <p className="mt-4 text-sm leading-7 text-salt-ink/75">
-              Salty Pakistan sources rock salt from mines in Pakistan’s Salt Range and packs each
+              <BrandName /> sources rock salt from mines in Pakistan’s Salt Range and packs each
               order under export-desk supervision. Every lot is checked against the buyer
               specification before it is loaded.
             </p>
@@ -257,44 +265,66 @@ export default function HomePage() {
               sizes="(max-width: 1024px) 100vw, 45vw"
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-salt-deep/80 to-transparent p-5 text-white">
-              <p className="text-xs uppercase tracking-[0.2em] text-salt-petal">Salty Pakistan packing</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-salt-petal"><BrandName /> packing</p>
               <p className="mt-1 text-sm">Pink salt slabs checked and wrapped before export</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-salt-wine py-16 text-white">
-        <div className="section-wrap grid gap-10 md:grid-cols-2">
-          <div>
-            <p className="eyebrow text-salt-petal">Private label</p>
-            <h2 className="mt-3 font-display text-4xl">Your brand, packed to your specification</h2>
-            <p className="mt-4 text-sm leading-7 text-white/80">
-              Importers, distributors, and retail brands can order under their own label. Choose the
-              grade, size, and packing, then send artwork for printing, filling, and cartons.
-            </p>
-            <ul className="mt-6 space-y-2 text-sm text-white/85">
-              <li>• Stand-up pouches, jars, shakers, and grinder bottles</li>
-              <li>• 25 kg bags, jumbo bags, and palletised loads</li>
-              <li>• Labelled cartons and sleeves for lamps and gift items</li>
-            </ul>
-            <Link href="/private-label" className="btn-secondary mt-6">
-              Private label details
-            </Link>
-          </div>
-          <div>
-            <p className="eyebrow text-salt-petal">Export regions</p>
-            <h2 className="mt-3 font-display text-4xl">Supplying buyers across key markets</h2>
-            <p className="mt-4 text-sm leading-7 text-white/80">
-              We work with importers, wholesalers, distributors, and private-label brands.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              {exportRegions.map((region) => (
-                <span key={region} className="rounded-full bg-white/10 px-4 py-2 text-sm">
-                  {region}
-                </span>
+      <section className="section-wrap py-16">
+        <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="overflow-hidden rounded-[2rem] bg-salt-deep text-white">
+            <div className="border-b border-white/10 px-7 py-6 md:px-9">
+              <p className="eyebrow text-salt-petal">Private label</p>
+              <h2 className="mt-3 max-w-xl font-display text-4xl leading-tight">
+                Your brand, packed to your specification
+              </h2>
+              <p className="mt-4 max-w-xl text-sm leading-7 text-white/75">
+                Importers, distributors, and retail brands can order under their own label. Choose the
+                grade, size, and packing, then send artwork for printing, filling, and cartons.
+              </p>
+            </div>
+            <div className="grid gap-3 px-7 py-6 sm:grid-cols-3 md:px-9">
+              {[
+                ['01', 'Retail packs', 'Stand-up pouches, jars, shakers, and grinder bottles'],
+                ['02', 'Bulk loads', '25 kg bags, jumbo bags, and palletised loads'],
+                ['03', 'Gift packing', 'Labelled cartons and sleeves for lamps and gift items'],
+              ].map(([step, title, text]) => (
+                <div key={step} className="rounded-2xl bg-white/5 p-4">
+                  <p className="text-xs font-semibold tracking-[0.18em] text-salt-petal">{step}</p>
+                  <p className="mt-2 text-sm font-semibold">{title}</p>
+                  <p className="mt-2 text-xs leading-5 text-white/70">{text}</p>
+                </div>
               ))}
             </div>
+            <div className="px-7 pb-7 md:px-9">
+              <Link href="/private-label" className="btn-primary">
+                Private label details
+              </Link>
+            </div>
+          </div>
+          <div id="export-regions" className="scroll-mt-28 rounded-[2rem] border border-salt-blush bg-white p-7 shadow-salt md:p-9">
+            <p className="eyebrow">Export regions</p>
+            <h2 className="mt-3 font-display text-4xl leading-tight text-salt-ink">
+              Supplying buyers across key markets
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-salt-ink/70">
+              We work with importers, wholesalers, distributors, and private-label brands.
+            </p>
+            <div className="mt-7 grid gap-3 sm:grid-cols-2">
+              {exportRegions.map((region, index) => (
+                <div key={region} className="rounded-2xl bg-salt-cream px-4 py-4">
+                  <p className="text-[11px] font-semibold tracking-[0.16em] text-salt-rose">
+                    {String(index + 1).padStart(2, '0')}
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-salt-wine">{region}</p>
+                </div>
+              ))}
+            </div>
+            <Link href="/how-we-export#export-regions" className="btn-outline mt-7">
+              See how we export
+            </Link>
           </div>
         </div>
       </section>
@@ -302,7 +332,7 @@ export default function HomePage() {
       <section className="section-wrap grid gap-8 py-16 md:grid-cols-2">
         <div>
           <p className="eyebrow">Free product catalog</p>
-          <h2 className="mt-3 font-display text-4xl">Get the Salty Pakistan product catalog</h2>
+          <h2 className="mt-3 font-display text-4xl">Get the <BrandName /> product catalog</h2>
           <p className="mt-4 text-sm leading-7 text-salt-ink/75">
             Product families with photos, options, packing notes, and how to request a quotation,
             sent to your business email.
@@ -322,28 +352,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section-wrap py-8">
-        <p className="eyebrow">FAQ</p>
-        <h2 className="mt-2 font-display text-4xl">Buying pink salt from Salty Pakistan</h2>
-        <div className="mt-8 space-y-3">
-          {faqs.map((item) => (
-            <details key={item.q} className="rounded-2xl bg-white p-5 shadow-salt">
-              <summary className="cursor-pointer font-semibold">{item.q}</summary>
-              <p className="mt-3 text-sm leading-7 text-salt-ink/70">{item.a}</p>
-            </details>
-          ))}
+      <section className="section-wrap grid items-start gap-10 py-16 lg:grid-cols-2">
+        <div>
+          <p className="eyebrow">FAQ</p>
+          <h2 className="mt-2 font-display text-4xl">Buying pink salt from <BrandName /></h2>
+          <div className="mt-8 space-y-3">
+            {homeFaqs.map((item) => (
+              <details key={item.q} className="rounded-2xl bg-white p-5 shadow-salt">
+                <summary className="cursor-pointer font-semibold"><BrandText text={item.q} /></summary>
+                <p className="mt-3 text-sm leading-7 text-salt-ink/70"><BrandText text={item.a} /></p>
+              </details>
+            ))}
+          </div>
+          <Link href="/faq" className="btn-primary mt-6">
+            More Questions
+          </Link>
         </div>
-      </section>
-
-      <section className="section-wrap grid gap-8 py-16 md:grid-cols-[0.9fr_1.1fr]">
         <div>
           <p className="eyebrow">Ready to import</p>
-          <h2 className="mt-3 font-display text-4xl">Tell us the product, quantity, packing, and port</h2>
+          <h2 className="mt-2 font-display text-4xl">Tell us the product, quantity, packing, and port</h2>
           <p className="mt-4 text-sm leading-7 text-salt-ink/75">
             The export desk replies with the next quotation step by email or WhatsApp.
           </p>
+          <div className="mt-8">
+            <QuoteForm compact />
+          </div>
         </div>
-        <QuoteForm compact />
       </section>
     </>
   )
